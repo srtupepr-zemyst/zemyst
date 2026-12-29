@@ -1,26 +1,53 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Brand palette */
+  --color-forest: #214E34;
+  --color-sage: #8FAF8A;
+  --color-ivory: #F7F7EF;
+  --color-charcoal: #202820;
+  --color-leaf: #C5D6B5;
+
+  /* Typography */
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-heading: var(--font-poppins), system-ui, sans-serif;
+
+  /* Semantic tokens — Tailwind v4 generates utilities from these */
+  --color-background: #F7F7EF;
+  --color-foreground: #202820;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #202820;
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #202820;
+  --color-primary: #214E34;
+  --color-primary-foreground: #F7F7EF;
+  --color-secondary: #8FAF8A;
+  --color-secondary-foreground: #202820;
+  --color-muted: #F7F7EF;
+  --color-muted-foreground: #5A6B5A;
+  --color-accent: #C5D6B5;
+  --color-accent-foreground: #202820;
+  --color-destructive: #B91C1C;
+  --color-border: #D6E0D0;
+  --color-input: #D6E0D0;
+  --color-ring: #214E34;
+
+  /* Geometry */
+  --radius: 0.625rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    @apply font-sans;
+  }
 }
